@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>PS4 Exploit Host - Expulsion v4.0</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #111;
+            color: white;
+        }
+        #status {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Loading Expulsion v4.0 for GTA 5 (1.38)</h1>
+    <div id="status">Initializing exploit...</div>
+
+    <script>
+        // Твой payload
+        const payloadFile = 'Expulsion-V4.0-1.38-ByLushModz.bin';
+
+        function sendPayload() {
+            fetch(payloadFile)
+                .then(response => {
+                    if (!response.ok) throw new Error('Payload not found');
+                    return response.arrayBuffer();
+                })
+                .then(buffer => {
+                    const socket = new WebSocket('ws://' + location.host + '/');
+                    socket.binaryType = 'arraybuffer';
+                    socket.onopen = () => {
+                        socket.send(buffer);
+                        document.getElementById('status').textContent = 'Payload sent successfully!';
+                    };
+                    socket.onerror = () => {
+                        document.getElementById('status').textContent = 'Error sending payload!';
+                    };
+                })
+                .catch(err => {
+                    document.getElementById('status').textContent = 'Error: ' + err.message;
+                });
+        }
+
+        setTimeout(sendPayload, 2000);
+    </script>
+</body>
+</html>
